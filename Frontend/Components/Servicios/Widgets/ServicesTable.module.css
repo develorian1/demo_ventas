@@ -1,0 +1,143 @@
+.tableContainer {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--spacing-4);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableHeader {
+  padding: var(--spacing-3) var(--spacing-4);
+  text-align: left;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.tableRow {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-base);
+}
+
+.tableRow:hover {
+  background-color: var(--bg-hover);
+}
+
+.tableCell {
+  padding: var(--spacing-3) var(--spacing-4);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.serviceName {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.serviceDescription {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.duration {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.statusActive {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.statusInactive {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.actionButton:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--input-border-focus);
+  color: var(--text-primary);
+}
+
+.deleteButton:hover {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background-color: var(--color-error-light);
+}
+
+.loadingState,
+.emptyState {
+  padding: var(--spacing-8);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .tableHeader,
+  .tableCell {
+    padding: var(--spacing-2) var(--spacing-2);
+    font-size: var(--font-size-sm);
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .serviceDescription {
+    max-width: 150px;
+  }
+}
+

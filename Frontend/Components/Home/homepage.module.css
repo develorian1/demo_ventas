@@ -1,0 +1,83 @@
+.dashboardContainer {
+  width: 100%;
+  /* Fill the available height: 100dvh - header - main padding (top + bottom) */
+  height: calc(100dvh - var(--header-height) - var(--spacing-8) * 2);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Main Grid */
+.mainGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+/* Row 1: Two columns - PendingOrders | ActionsAndAlerts */
+.row1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-6);
+}
+
+/* Row 2: Full width - TopProducts */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-6);
+}
+
+/* Row 3: Full width - RevenueChart */
+.row3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-6);
+}
+
+/* Tablet and below: Stack columns */
+@media (max-width: 1024px) {
+  .row1,
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .dashboardContainer {
+    /* Mobile: main still has p-8 (4rem total padding) */
+    height: calc(100dvh - var(--header-height) - var(--spacing-8) * 2);
+  }
+
+  .mainGrid {
+    gap: var(--spacing-4);
+  }
+
+  .row1,
+  .row2,
+  .row3 {
+    gap: var(--spacing-4);
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .dashboardContainer {
+    /* Small mobile: same calculation */
+    height: calc(100dvh - var(--header-height) - var(--spacing-8) * 2);
+  }
+
+  .mainGrid {
+    gap: var(--spacing-3);
+  }
+
+  .row1,
+  .row2,
+  .row3 {
+    gap: var(--spacing-3);
+  }
+}
+

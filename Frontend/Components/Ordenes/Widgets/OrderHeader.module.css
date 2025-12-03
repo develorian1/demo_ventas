@@ -1,0 +1,80 @@
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--spacing-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: var(--spacing-4);
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.headerLeft {
+  flex: 1;
+}
+
+.orderNumber {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-2) 0;
+}
+
+.orderDate {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.statusPending {
+  background-color: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+}
+
+.statusProcessing {
+  background-color: var(--badge-info-bg);
+  color: var(--badge-info-text);
+}
+
+.statusShipped {
+  background-color: var(--badge-info-bg);
+  color: var(--badge-info-text);
+}
+
+.statusDelivered {
+  background-color: var(--badge-success-bg);
+  color: var(--badge-success-text);
+}
+
+.statusCancelled {
+  background-color: var(--badge-error-bg);
+  color: var(--badge-error-text);
+}
+
+@media (max-width: 768px) {
+  .headerContainer {
+    flex-direction: column;
+  }
+
+  .headerRight {
+    width: 100%;
+  }
+}
+

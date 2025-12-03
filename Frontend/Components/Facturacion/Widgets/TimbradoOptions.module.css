@@ -1,0 +1,81 @@
+.timbradoContainer {
+  width: 100%;
+  padding: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid #e4e4e7;
+  border-radius: 0.375rem;
+  margin-bottom: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #27272a;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e4e4e7;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.optionCard {
+  position: relative;
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 2px solid #e4e4e7;
+  border-radius: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.optionCard:hover:not(:disabled) {
+  border-color: #71717a;
+  background-color: var(--bg-card);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.optionCard:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.optionCardActive {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.optionIcon {
+  margin: 0 auto 1rem;
+  color: #3b82f6;
+}
+
+.optionTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #27272a;
+  margin-bottom: 0.5rem;
+}
+
+.optionDescription {
+  font-size: 0.875rem;
+  color: #52525b;
+  line-height: 1.5;
+}
+
+.selectedBadge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background-color: #16a34a;
+  color: white;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+

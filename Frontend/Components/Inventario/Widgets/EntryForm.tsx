@@ -1,0 +1,184 @@
+"use client";
+
+import React, { useState } from 'react';
+import { ArrowDownCircle, Save } from 'lucide-react';
+import styles from './EntryForm.module.css';
+
+export interface EntryFormData {
+  productId: string;
+  warehouseId: string;
+  quantity: number;
+  unit: string;
+  date: string;
+  reference?: string;
+  notes?: string;
+}
+
+interface EntryFormProps {
+  products?: Array<{ id: string; name: string; sku: string }>;
+  warehouses?: Array<{ id: string; name: string }>;
+  onSubmit?: (data: EntryFormData) => void;
+  onCancel?: () => void;
+}
+
+const EntryForm: React.FC<EntryFormProps> = ({
+  products = [],
+  warehouses = [],
+  onSubmit,
+  onCancel,
+}) => {
+  const [formData, setFormData] = useState<EntryFormData>({
+    productId: '',
+    warehouseId: '',
+    quantity: 0,
+    unit: 'unidad',
+    date: new Date().toISOString().split('T')[0],
+    reference: '',
+    notes: '',
+  });
+
+  const handleChange = (field: keyof EntryFormData, value: any) => {
+    setFormData({ ...formData, [field]: value });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formData.productId && formData.warehouseId && formData.quantity > 0) {
+      onSubmit?.(formData);
+      // Reset form
+      setFormData({
+        productId: '',
+        warehouseId: '',
+        quantity: 0,
+        unit: 'unidad',
+        date: new Date().toISOString().split('T')[0],
+        reference: '',
+        notes: '',
+      });
+    }
+  };
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <ArrowDownCircle size={20} className={styles.icon} />
+        <h3 className={styles.title}>Registrar Entrada</h3>
+      </div>
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <div className={styles.formGrid}>
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Producto *</label>
+            <select
+              className={styles.select}
+              value={formData.productId}
+              onChange={(e) => handleChange('productId', e.target.value)}
+              required
+            >
+              <option value="">Seleccionar producto</option>
+              {products.map((product) => (
+                <option key={product.id} value={product.id}>
+                  {product.name} ({product.sku})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Almacén *</label>
+            <select
+              className={styles.select}
+              value={formData.warehouseId}
+              onChange={(e) => handleChange('warehouseId', e.target.value)}
+              required
+            >
+              <option value="">Seleccionar almacén</option>
+              {warehouses.map((warehouse) => (
+                <option key={warehouse.id} value={warehouse.id}>
+                  {warehouse.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Cantidad *</label>
+            <div className={styles.quantityInput}>
+              <input
+                type="number"
+                className={styles.input}
+                value={formData.quantity || ''}
+                onChange={(e) => handleChange('quantity', Number(e.target.value))}
+                min="0"
+                step="0.01"
+                required
+              />
+              <select
+                className={styles.unitSelect}
+                value={formData.unit}
+                onChange={(e) => handleChange('unit', e.target.value)}
+              >
+                <option value="unidad">unidad</option>
+                <option value="kg">kg</option>
+                <option value="litro">litro</option>
+                <option value="metro">metro</option>
+                <option value="caja">caja</option>
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Fecha *</label>
+            <input
+              type="date"
+              className={styles.input}
+              value={formData.date}
+              onChange={(e) => handleChange('date', e.target.value)}
+              required
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Referencia</label>
+            <input
+              type="text"
+              className={styles.input}
+              value={formData.reference || ''}
+              onChange={(e) => handleChange('reference', e.target.value)}
+              placeholder="Número de factura, orden, etc."
+            />
+          </div>
+
+          <div className={styles.formGroupFull}>
+            <label className={styles.label}>Notas</label>
+            <textarea
+              className={styles.textarea}
+              value={formData.notes || ''}
+              onChange={(e) => handleChange('notes', e.target.value)}
+              rows={3}
+              placeholder="Observaciones adicionales..."
+            />
+          </div>
+        </div>
+
+        <div className={styles.formActions}>
+          {onCancel && (
+            <button
+              type="button"
+              className={styles.cancelButton}
+              onClick={onCancel}
+            >
+              Cancelar
+            </button>
+          )}
+          <button type="submit" className={styles.submitButton}>
+            <Save size={16} />
+            Registrar Entrada
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default EntryForm;
+

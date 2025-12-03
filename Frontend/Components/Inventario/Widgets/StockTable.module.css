@@ -1,0 +1,127 @@
+.tableContainer {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: var(--border-radius-lg, 8px);
+  padding: var(--spacing-4, 1rem);
+  margin-bottom: var(--spacing-4, 1rem);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.tableHeader {
+  padding: var(--spacing-3, 0.75rem);
+  text-align: left;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #111827);
+  border-bottom: 2px solid var(--border-color, #e5e7eb);
+  background-color: var(--bg-secondary, #f9fafb);
+}
+
+.tableRow {
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  transition: background-color 0.2s;
+}
+
+.tableRow:hover {
+  background-color: var(--bg-hover, #f9fafb);
+}
+
+.tableCell {
+  padding: var(--spacing-3, 0.75rem);
+  color: var(--text-primary, #111827);
+}
+
+.productName {
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-primary, #111827);
+}
+
+.sku {
+  font-family: monospace;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--text-secondary, #6b7280);
+  background-color: var(--bg-secondary, #f3f4f6);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.quantity {
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #111827);
+}
+
+.minMax {
+  color: var(--text-secondary, #6b7280);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.noLocation {
+  color: var(--text-tertiary, #9ca3af);
+  font-style: italic;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.statusInStock {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.statusLowStock {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.statusOutOfStock {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-2, 0.5rem);
+  align-items: center;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1, 0.25rem);
+  background-color: transparent;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: var(--border-radius-base, 6px);
+  cursor: pointer;
+  color: var(--text-secondary, #6b7280);
+  transition: all 0.2s;
+}
+
+.actionButton:hover {
+  background-color: var(--bg-hover, #f3f4f6);
+  color: var(--text-primary, #111827);
+  border-color: var(--input-border-focus, #3b82f6);
+}
+
+.loadingState,
+.emptyState {
+  padding: var(--spacing-8, 2rem);
+  text-align: center;
+  color: var(--text-secondary, #6b7280);
+}
+

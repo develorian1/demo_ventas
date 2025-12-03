@@ -1,0 +1,67 @@
+.indicatorsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.indicatorCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-base);
+}
+
+.indicatorCard:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--input-border-focus);
+}
+
+.indicatorIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--bg-subtle);
+}
+
+.iconNew {
+  color: #1e40af;
+}
+
+.iconRecurring {
+  color: #166534;
+}
+
+.iconInactive {
+  color: #92400e;
+}
+
+.indicatorContent {
+  flex: 1;
+}
+
+.indicatorLabel {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-1);
+}
+
+.indicatorValue {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .indicatorsContainer {
+    grid-template-columns: 1fr;
+  }
+}
+

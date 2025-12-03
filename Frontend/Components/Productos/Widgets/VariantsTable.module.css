@@ -1,0 +1,258 @@
+.variantsTableContainer {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-4);
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-5);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.widgetTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.addButton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.emptyState {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--text-secondary);
+}
+
+.emptyState p {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-1);
+}
+
+.emptyState small {
+  font-size: var(--font-size-sm);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table thead {
+  background-color: var(--table-header-bg);
+}
+
+.table th {
+  padding: var(--spacing-3);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--table-border);
+  font-size: var(--font-size-sm);
+}
+
+.table td {
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--table-border);
+  color: var(--text-primary);
+}
+
+.table tbody tr:hover {
+  background-color: var(--table-row-hover);
+}
+
+.skuCell {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.attributesCell {
+  max-width: 300px;
+  font-size: var(--font-size-xs);
+}
+
+.priceCell,
+.costCell {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.stockCell {
+  text-align: center;
+}
+
+.inStock {
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+.outOfStock {
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}
+
+.actionButtons {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.editButton,
+.deleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.editButton {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.editButton:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.deleteButton {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.deleteButton:hover {
+  background-color: var(--color-error);
+  color: var(--color-white);
+}
+
+.editInput {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+}
+
+.editInput:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.attributesEdit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 200px;
+}
+
+.attributeSelect,
+.attributeInput {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+}
+
+.attributeSelect:focus,
+.attributeInput:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.saveButton,
+.cancelButton {
+  padding: var(--spacing-1) var(--spacing-3);
+  border: none;
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.saveButton {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.saveButton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.cancelButton {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.cancelButton:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+@media (max-width: 768px) {
+  .variantsTableContainer {
+    padding: var(--spacing-4);
+  }
+
+  .tableHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-3);
+  }
+
+  .addButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table {
+    font-size: var(--font-size-xs);
+  }
+
+  .table th,
+  .table td {
+    padding: var(--spacing-2);
+  }
+}
+

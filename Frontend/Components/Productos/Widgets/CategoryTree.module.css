@@ -1,0 +1,211 @@
+.categoryTreeContainer {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-4);
+}
+
+.treeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-5);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.widgetTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.addRootButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.addRootButton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.treeContent {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.treeNode {
+  user-select: none;
+}
+
+.nodeContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin-bottom: var(--spacing-1);
+}
+
+.nodeContent:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.nodeContent.selected {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.nodeMain {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.expandButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.expandButton:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.spacer {
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.nodeIcon {
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.nodeContent.selected .nodeIcon {
+  color: var(--color-primary);
+}
+
+.nodeName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nodeContent.selected .nodeName {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.productCount {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-normal);
+  flex-shrink: 0;
+}
+
+.nodeActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.nodeContent:hover .nodeActions {
+  opacity: 1;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+}
+
+.actionButton:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.actionButton:last-child:hover {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.children {
+  margin-left: var(--spacing-6);
+}
+
+.emptyState {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--text-secondary);
+}
+
+.emptyState p {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-1);
+}
+
+.emptyState small {
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 768px) {
+  .categoryTreeContainer {
+    padding: var(--spacing-4);
+  }
+
+  .treeHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-3);
+  }
+
+  .addRootButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

@@ -1,0 +1,145 @@
+.paginationContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  flex-wrap: wrap;
+}
+
+.paginationInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+.infoText {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.itemsPerPageSelector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.itemsPerPageLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.itemsPerPageSelect {
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.itemsPerPageSelect:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 2px var(--input-focus-ring);
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.paginationButton:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--input-border-focus);
+  color: var(--color-primary);
+}
+
+.paginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageNumbers {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.pageNumber {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--spacing-1);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.pageNumber:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--input-border-focus);
+}
+
+.pageNumber.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.pageNumber.active:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.ellipsis {
+  padding: 0 var(--spacing-1);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 768px) {
+  .paginationContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-2);
+  }
+
+  .paginationInfo {
+    justify-content: space-between;
+  }
+  
+  .paginationControls {
+    justify-content: center;
+  }
+  
+  .pageNumbers {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

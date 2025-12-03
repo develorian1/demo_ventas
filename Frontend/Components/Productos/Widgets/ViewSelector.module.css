@@ -1,0 +1,56 @@
+.viewSelectorContainer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.viewSelector {
+  display: flex;
+  gap: 2px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 2px;
+}
+
+.viewButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.viewButton:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.viewButton.active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.viewButton.active:hover {
+  background-color: var(--color-primary-dark);
+}
+
+@media (max-width: 768px) {
+  .viewSelectorContainer {
+    justify-content: center;
+  }
+  
+  .viewButton span {
+    display: none;
+  }
+  
+  .viewButton {
+    padding: var(--spacing-1);
+  }
+}

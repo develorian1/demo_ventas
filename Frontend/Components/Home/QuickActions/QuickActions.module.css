@@ -1,0 +1,73 @@
+.card {
+  padding: var(--spacing-6);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+  padding-bottom: var(--spacing-4);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.cardTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.quickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-4);
+}
+
+.quickActionButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-5);
+  background: var(--color-primary);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-family-base);
+}
+
+.quickActionButton:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.quickActionButton:hover .quickActionIcon {
+  color: var(--color-white);
+}
+
+.quickActionButton:hover .quickActionLabel {
+  color: var(--color-white);
+}
+
+.quickActionIcon {
+  color: var(--color-white);
+  transition: color var(--transition-base);
+}
+
+.quickActionLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-white);
+  transition: color var(--transition-base);
+}
+
+@media (max-width: 768px) {
+  .quickActionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+

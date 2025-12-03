@@ -1,0 +1,81 @@
+.chatPage {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-body);
+  overflow: hidden;
+}
+
+.inboxContainer {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 0;
+  height: 100%;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.conversationListPanel {
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  height: 100%;
+}
+
+.conversationAreaPanel {
+  background-color: var(--bg-body);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.clientContextPanel {
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-color);
+  overflow-y: auto;
+  height: 100%;
+}
+
+.noConversation,
+.noClient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: var(--font-size-base);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .inboxContainer {
+    grid-template-columns: 280px 1fr 300px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .inboxContainer {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .clientContextPanel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .inboxContainer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .conversationListPanel {
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .conversationAreaPanel {
+    min-height: 400px;
+  }
+}

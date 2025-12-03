@@ -1,0 +1,362 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Client Header */
+.clientHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-6) var(--spacing-4);
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--bg-surface) 100%);
+}
+
+.clientAvatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary-muted) 0%, var(--color-primary) 100%);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-black);
+  margin-bottom: var(--spacing-3);
+}
+
+.vipBadge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: var(--border-radius-full);
+  border: 2px solid var(--bg-surface);
+  color: white;
+}
+
+.clientName {
+  text-align: center;
+}
+
+.clientName h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.vipLabel {
+  display: inline-block;
+  margin-top: var(--spacing-1);
+  padding: 2px var(--spacing-2);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+  color: #b45309;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-full);
+}
+
+/* Section Styles */
+.section {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.sectionHeader:hover {
+  background-color: var(--bg-hover);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.sectionContent {
+  padding: 0 var(--spacing-4) var(--spacing-4);
+}
+
+/* Data Items */
+.dataItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) 0;
+}
+
+.dataIcon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dataContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dataLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.dataValue {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* Stats Row */
+.statsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-3);
+  background-color: var(--bg-body);
+  border-radius: var(--border-radius-base);
+  text-align: center;
+}
+
+.statValue {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.statLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* History List */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.historyItem {
+  display: flex;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2);
+  background-color: var(--bg-body);
+  border-radius: var(--border-radius-base);
+}
+
+.historyIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-base);
+}
+
+.historyIcon.ticket {
+  background-color: var(--badge-info-bg);
+  color: var(--badge-info-text);
+}
+
+.historyIcon.call {
+  background-color: var(--badge-success-bg);
+  color: var(--badge-success-text);
+}
+
+.historyContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.historyDescription {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-1);
+}
+
+.historyMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.historyDate {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.historyStatus {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  text-transform: uppercase;
+}
+
+.historyStatus.open {
+  background-color: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+}
+
+.historyStatus.resolved,
+.historyStatus.completed {
+  background-color: var(--badge-success-bg);
+  color: var(--badge-success-text);
+}
+
+/* Notes Section */
+.addNoteForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+}
+
+.noteInput {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  resize: none;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.noteInput:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.noteInput::placeholder {
+  color: var(--input-placeholder);
+}
+
+.addNoteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-black);
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  align-self: flex-end;
+}
+
+.addNoteButton:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.addNoteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.noteCard {
+  padding: var(--spacing-3);
+  background-color: var(--color-cream-50);
+  border-radius: var(--border-radius-base);
+  border-left: 3px solid var(--color-cream-400);
+}
+
+.noteContent {
+  margin: 0 0 var(--spacing-2) 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  line-height: var(--line-height-base);
+}
+
+.noteMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.noteAuthor {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+.noteDate {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.emptyState {
+  margin: 0;
+  padding: var(--spacing-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .clientHeader {
+    padding: var(--spacing-4);
+  }
+
+  .clientAvatar {
+    width: 56px;
+    height: 56px;
+    font-size: var(--font-size-lg);
+  }
+
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+}
+

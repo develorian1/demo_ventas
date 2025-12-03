@@ -1,0 +1,13 @@
+.salesSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+@media (max-width: 768px) {
+  .salesSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
